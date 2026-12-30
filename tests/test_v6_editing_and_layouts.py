@@ -149,10 +149,7 @@ def test_narrative_in_both_scripts(tmp_path):
 def test_set_title_preserves_siblings_and_refuses_ambiguous(tmp_path):
     """Ensure set_title preserves subtitle/chapter prefixes and fails safely on ambiguous slides."""
     deck = load_deck_spec("examples/layout_catalog.yaml")
-    for sl in deck.slides:
-        if sl.chart is not None:
-            sl.chart.render_mode = "native" if sl.chart.kind in {"line", "bar", "scatter"} else "image"
-    src = DeckBuilder().build(deck, tmp_path / "catalog.pptx")
+    src = DeckBuilder(allow_origin=False).build(deck, tmp_path / "catalog.pptx")
     out = tmp_path / "patched.pptx"
 
     # Slide 1 (cover) has title + subtitle_en in one textbox; Slide 2 (chapter toc) has PART 01 / 01 / name / prose
@@ -220,10 +217,7 @@ def test_unrecorded_existing_file_blocked_without_force(tmp_path):
 def test_diff_detects_layout_workbook_and_empty_allow(tmp_path):
     """Verify transitive layout/xlsx diff detection and strict empty --allow enforcement."""
     deck = load_deck_spec("examples/layout_catalog.yaml")
-    for sl in deck.slides:
-        if sl.chart is not None:
-            sl.chart.render_mode = "native" if sl.chart.kind in {"line", "bar", "scatter"} else "image"
-    src = DeckBuilder().build(deck, tmp_path / "base.pptx")
+    src = DeckBuilder(allow_origin=False).build(deck, tmp_path / "base.pptx")
 
     # 1. Mutating shared slideLayout body_sec_0 must be detected on slides using body_sec_0
     mut_layout = tmp_path / "mut_layout.pptx"
@@ -544,10 +538,7 @@ def test_anti_hollow_cards_and_split_rhythm_guards(tmp_path):
 
     # 2. Compact card heights on defense prose_table, timeline, key_claim, metrics_grid & block_flow (no hollow bloat!)
     deck = load_deck_spec("examples/layout_catalog.yaml")
-    for sl in deck.slides:
-        if sl.chart is not None:
-            sl.chart.render_mode = "native" if sl.chart.kind in {"line", "bar", "scatter"} else "image"
-    cat_pptx = DeckBuilder().build(deck, tmp_path / "compact_catalog.pptx")
+    cat_pptx = DeckBuilder(allow_origin=False).build(deck, tmp_path / "compact_catalog.pptx")
     rep = audit_pptx_file(cat_pptx, expected_spec=deck)
     assert not [f for f in rep.findings if f.code == "hollow_oversized_card"], rep.findings
     prs = Presentation(cat_pptx)
@@ -1208,29 +1199,12 @@ def test_restrained_red_defaults_and_deck_level_guards(tmp_path):
     f_struct = [f for f in audit_deck_spec(red_struct) if f.code == "unnecessary_structural_red"]
     assert {f.slide for f in f_struct} == {1, 2, 3}
 
-    many_red_slides = [
-        SlideSpec("s" + str(i), "key_claim", title=f"结论 {i}", section_index=0, claim=f"核心指标提升 =={i * 5}%==")
-        for i in range(1, 5)
-    ] + [
-        SlideSpec("s" + str(i), "key_claim", title=f"结论 {i}", section_index=0, claim=f"常规补充结论 {i}")
-        for i in range(5, 9)
+    multi_focus_slides = [
+        SlideSpec(f"s{i}", "key_claim", title=f"核心结果 {i}", section_index=0, claim=f"第 {i} 组实验关键指标提升 =={i * 5}%==")
+        for i in range(1, 7)
     ]
-    streak_deck = DeckSpec(DeckMeta("连续标红拦截", theme="seminar"), ["结果"], many_red_slides)
-    assert any(f.code == "excessive_red_accent_pages" for f in audit_deck_spec(streak_deck))
-
-    ratio_slides = [
-        SlideSpec("r" + str(i), "key_claim", title=f"结论 {i}", section_index=0, claim=(f"收益 =={i}%==" if i % 2 == 1 else f"平铺说明 {i}"))
-        for i in range(1, 8)
-    ]
-    ratio_deck = DeckSpec(DeckMeta("占比过高拦截", theme="seminar"), ["结果"], ratio_slides)
-    assert any(f.code == "excessive_red_accent_pages" for f in audit_deck_spec(ratio_deck))
-
-    ok_slides = [
-        SlideSpec("k" + str(i), "key_claim", title=f"结论 {i}", section_index=0, claim=(f"收益 =={i}%==" if i in {1, 4, 7} else f"常规说明 {i}"))
-        for i in range(1, 9)
-    ]
-    ok_deck = DeckSpec(DeckMeta("克制用红通过", theme="seminar"), ["结果"], ok_slides)
-    assert not [f for f in audit_deck_spec(ok_deck) if f.code == "excessive_red_accent_pages"]
+    multi_focus_deck = DeckSpec(DeckMeta("多页真重点允许标红", theme="seminar"), ["结果"], multi_focus_slides)
+    assert not [f for f in audit_deck_spec(multi_focus_deck) if f.code in {"overlong_red_emphasis", "unnecessary_structural_red"}]
 
     bad_claim = DeckSpec(
         DeckMeta("论断标红超长拦截", theme="seminar"),
@@ -1301,68 +1275,46 @@ def test_restrained_red_yaml_highlight_and_renderer_aligned_counting(tmp_path):
     with pytest.raises(ValueError, match="highlight must be a boolean"):
         load_deck_spec(bad_hl_yaml)
 
-    short_5 = DeckSpec(
-        DeckMeta("五页短稿豁免", theme="seminar"),
-        ["结果"],
-        [SlideSpec(f"s{i}", "key_claim", title=f"结论 {i}", section_index=0, claim=f"提升 =={i * 5}%==") for i in range(1, 6)],
-    )
-    assert not [f for f in audit_deck_spec(short_5) if f.code == "excessive_red_accent_pages"]
-
-    exact_boundary_6 = DeckSpec(
-        DeckMeta("六页临界通过", theme="seminar"),
-        ["结果"],
-        [
-            SlideSpec(f"b{i}", "key_claim", title=f"结论 {i}", section_index=0, claim=(f"提升 =={i * 5}%==" if i <= 3 else f"说明 {i}"))
-            for i in range(1, 7)
-        ],
-    )
-    assert not [f for f in audit_deck_spec(exact_boundary_6) if f.code == "excessive_red_accent_pages"]
-
     fallback_red_deck = DeckSpec(
         DeckMeta("可见红字全覆盖", theme="seminar"),
         ["结果"],
         [
             SlideSpec("m1", "key_claim", title="回退论断", section_index=0, message="收益达到 ==1234567890123=="),
-            SlideSpec("m2", "key_claim", title="回退二", section_index=0, message="提升 ==10%=="),
+            SlideSpec(
+                "m2",
+                "achievements",
+                title="成果状态超长标红",
+                section_index=0,
+                achievements=[AchievementItem("论文", "Demo Paper", "Nature", status="==超过十二字的成果状态标红测试==")],
+            ),
             SlideSpec(
                 "m3",
-                "achievements",
-                title="成果状态标红",
-                section_index=0,
-                achievements=[AchievementItem("论文", "Demo Paper", "Nature", status="==已录用==")],
-            ),
-            SlideSpec(
-                "m4",
                 "gantt",
-                title="周期表头标红",
+                title="周期表头超长标红",
                 section_index=0,
-                gantt_periods=["==Q1==", "Q2"],
+                gantt_periods=["==超过十二字的周期表头标红测试==", "Q2"],
                 gantt_items=[GanttItem("阶段一", "实验", 1, 2, milestone="交付")],
             ),
-            SlideSpec("m5", "key_claim", title="常规五", section_index=0, claim="普通说明五"),
-            SlideSpec("m6", "key_claim", title="常规六", section_index=0, claim="普通说明六"),
         ],
     )
-    fb_findings = audit_deck_spec(fallback_red_deck)
-    assert any(f.code == "overlong_red_emphasis" and f.slide == 1 for f in fb_findings)
-    assert any(f.code == "excessive_red_accent_pages" for f in fb_findings)
+    fb_findings = [f for f in audit_deck_spec(fallback_red_deck) if f.code == "overlong_red_emphasis"]
+    assert {f.slide for f in fb_findings} == {1, 2, 3}
 
     white_milestone_deck = DeckSpec(
         DeckMeta("白色里程碑不误算", theme="academic"),
         ["进度"],
         [
             SlideSpec(
-                f"g{i}",
+                "g1",
                 "gantt",
-                title=f"进度 {i}",
+                title="进度计划",
                 section_index=0,
                 gantt_periods=["Q1", "Q2"],
-                gantt_items=[GanttItem("阶段一", "任务", 1, 2, milestone="==完成==")],
+                gantt_items=[GanttItem("阶段一", "任务", 1, 2, milestone="==超过十二字的白色里程碑文字==")],
             )
-            for i in range(1, 7)
         ],
     )
-    assert not [f for f in audit_deck_spec(white_milestone_deck) if f.code == "excessive_red_accent_pages"]
+    assert not [f for f in audit_deck_spec(white_milestone_deck) if f.code == "overlong_red_emphasis"]
     wm_pptx = DeckBuilder(allow_origin=False).build(white_milestone_deck, tmp_path / "white_ms.pptx")
     with ZipFile(wm_pptx) as zf:
         assert 'val="C00000"' not in zf.read("ppt/slides/slide1.xml").decode("utf-8")

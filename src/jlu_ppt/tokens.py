@@ -65,11 +65,9 @@ FONT_CN: str = FONT_BODY_CN
 FONT_EN: str = FONT_BODY_EN
 FONT_SERIF_EN: str = FONT_CITATION_EN
 
-# Restrained keyword-only red emphasis thresholds (enforced by Gate 1 overlong_red_emphasis & excessive_red_accent_pages)
+# Restrained keyword-only red emphasis thresholds (enforced by Gate 1 overlong_red_emphasis)
 RED_EMPHASIS_MAX_SPAN_CHARS: int = 12
 RED_EMPHASIS_MAX_RATIO: float = 0.28
-MAX_RED_ACCENT_SLIDE_RATIO: float = 0.50
-MAX_CONSECUTIVE_RED_SLIDES: int = 3
 
 # Academic figure/table caption de-AI guardrails (enforced by Gate 1 ai_caption_style & caption_too_long)
 CAPTION_MAX_CHARS: int = 26

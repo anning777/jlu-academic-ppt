@@ -27,11 +27,11 @@
 - **双通道科研绘图（Origin 优先 + 无 Origin 自动降级）**：支持通过 `data_file` 直连 `.csv` / `.tsv` / `.xlsx` 原始实验数据并计算 SHA-256 溯源。Windows 本机已装 **OriginPro** 时自动走第一通道（600 DPI PNG + 矢量 SVG + 统一可编辑 `.opju` 工程）；未安装 Origin（macOS / Linux / 普通 Windows）或传入 `--no-origin` 时自动无缝切换至**第二通道**（PowerPoint 原生可编辑 Excel 图表 + Matplotlib 300 DPI 高清图），跨平台自动适配、无需安装 Origin。
 - **原生可编辑图形、OMML 公式与分角色字体**：技术路线图、双域交互闭环与横向多步流程图默认编译为可双击修改的原生形状与连接箭头；LaTeX 公式自动编译为原生可编辑 OMML（PPTX `<a14:m>` 与 Word `<m:oMathPara>`）；锁定 `Noto Serif SC` / `Noto Sans SC` + `IBM Plex Sans` + `Times New Roman` + `Cambria Math` 并全量写入 `<a:ea>` 防止回退。
 - **保留动画的原地改稿与防覆盖保护**：`build` 自动记录 `.pptx` 与 `.opju` 指纹，检测到手工修改时阻止覆盖（确认后传 `--force`）；`inspect` / `diff` / `patch` 支持原地修改已有或带自定义动画的 `.pptx`，逐字节保留原母版与 `<p:timing>` 动画树。
-- **两层自动质量门禁 + 全局克制用红规范**：Gate 1 拦截 AI 套话、术语变体、图号/表号跳号、缺章间过渡、连续双目录、连续 3 页同向左右分栏以及过度用红（演进时间轴与技术路线图保持统一吉大蓝连贯呈现，正文 ≥ 6 页时含红正文页 ≤ 50% 且不连续超 3 页）；Gate 2 核验 OOXML 包结构、校徽指纹、中文 `<a:ea>` 锁定、元素重叠、正文越过页脚线、空旷超大卡片、原生工作簿与横轴分类三方一致，以及 Origin 溯源。Windows 且安装 WPS 时可追加 `--render` / `--pdf` 导出 1920×1080 逐页图、缩略拼图与便携 PDF。
+- **两层自动质量门禁 + 按语境克制配色**：Gate 1 拦截 AI 套话、术语变体、图号/表号跳号、缺章间过渡、连续双目录、连续 3 页同向左右分栏、过长整句标红及演进时间轴/技术路线图的无必要染红（要点卡片默认纯蓝，正文标红按内容重点精准使用而不做一刀切页数限制，`zones_analysis` 默认纯蓝白编号解析卡）；Gate 2 核验 OOXML 包结构、校徽指纹、中文 `<a:ea>` 锁定、元素重叠、正文越过页脚线、空旷超大卡片、原生工作簿与横轴分类三方一致，以及 Origin 溯源。Windows 且安装 WPS 时可追加 `--render` / `--pdf` 导出 1920×1080 逐页图、缩略拼图与便携 PDF。
 - **开箱即用的智能体技能包（`skill/`）**：提供按需渐进加载的完整技能目录（`skill/SKILL.md`、9 份专项参考、3 套风格卡、4 个薄脚本入口及 3 套独立 `.pptx` 母版模板），可直接挂载到 Antigravity、Claude Code、Codex 或 Cursor。
 
 <p align="center">
-  <img src="docs/previews/showcase_charts.png" alt="科研图表预览：原生公式配折线、双域求解闭环、柱图三线表对照与三区压力分析" width="96%" />
+  <img src="docs/previews/showcase_charts.png" alt="科研图表预览：原生公式配折线、双域求解闭环、柱图三线表对照与蓝白缩放规律解析" width="96%" />
 </p>
 
 ## 快速开始

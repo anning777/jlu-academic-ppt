@@ -362,31 +362,15 @@ slides:
     layout: "zones_analysis"
     title: "训练规模扩大下的三阶段误差缩放特征"
     section_index: 2
-    zone_palette: "pressure"
-    message: "当 DFT 弛豫训练样本突破百万量级后，分布外误差进入低方差收敛区，支撑高效自主探索。"
-    evidence: "图 6 数据规模缩放三区曲线"
+    zone_palette: "blue"
+    message: "当 DFT 弛豫训练样本突破百万量级后，分布外误差进入低方差收敛阶段，支撑高效自主探索。"
+    evidence: "图 6 数据规模缩放曲线与三阶段解析"
     chart:
-      kind: "multi_zone"
+      kind: "line"
       xlabel: "累计 DFT 训练样本规模 (×10^4)"
       ylabel: "分布外形成能 MAE (meV/atom)"
       ylim: [8, 42]
       x: [5, 10, 20, 40, 80, 120, 180, 240, 300]
-      zones:
-        - x0: 5
-          x1: 60
-          level: "high"
-          label: "稀疏区"
-          label_color: "#C00000"
-        - x0: 60
-          x1: 165
-          level: "mid"
-          label: "主动跃迁区"
-          label_color: "#C47D00"
-        - x0: 165
-          x1: 300
-          level: "low"
-          label: "规模收敛区"
-          label_color: "#2E7D32"
       series:
         - label: "GNoME 等变图网络"
           y: [34.0, 28.0, 23.0, 19.5, 16.0, 14.0, 12.4, 11.5, 11.0]
@@ -395,18 +379,18 @@ slides:
           y: [38.0, 34.5, 31.8, 29.6, 28.4, 27.8, 27.5, 27.3, 27.2]
           color: "#5B6770"
           linestyle: "--"
-    figure_caption: "图 6  不同训练样本规模下的形成能误差分区曲线"
+    figure_caption: "图 6  不同训练样本规模下的形成能误差缩放曲线"
     zones:
-      - level: "high"
-        header: "数据稀疏区（≤ 60 万）"
-        body: "初期样本覆盖不足导致多元化学空间分布外误差高于 **18 meV/atom**。"
-      - level: "mid"
-        header: "主动跃迁区（60 万–165 万）"
+      - level: "blue"
+        header: "冷启动阶段（≤ 60 万）"
+        body: "初期样本覆盖稀疏，分布外误差高于 **18 meV/atom**，需靠不确定度优先采样。"
+      - level: "blue"
+        header: "主动跃迁阶段（60 万–165 万）"
         body: "闭环主动采样定向补齐薄弱组分，MAE 沿幂律快速压降至 **13 meV/atom**。"
-      - level: "low"
-        header: "规模收敛区（≥ 165 万）"
-        body: "误差收敛至 **11 meV/atom**，模型可直接充当稳定相筛选与分子动力学势函数。"
-    speaker_notes: "左图带有明确三色缩放区间，因此配对三区压力卡片定量界定不同数据规模下的模型收敛阶段。"
+      - level: "blue"
+        header: "规模收敛阶段（≥ 165 万）"
+        body: "误差收敛至 ==11 meV/atom==，模型可直接充当稳定相筛选与分子动力学势函数。"
+    speaker_notes: "左图展示干净的蓝灰双曲线缩放规律，右侧采用纯吉大蓝白编号卡片分阶段拆解模型收敛机理，按内容语境避免强加红黄绿警示色带。"
 
   - id: "cat_16"
     layout: "dual_figure"
