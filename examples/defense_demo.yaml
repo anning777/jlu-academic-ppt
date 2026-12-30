@@ -227,27 +227,17 @@ slides:
 
   - id: "s09"
     layout: "zones_analysis"
-    zone_palette: "pressure"
-    title: "实证结果二：数据规模缩放三区与精度收敛阈值"
+    zone_palette: "blue"
+    title: "实证结果二：数据规模缩放三阶段与精度收敛特征"
     section_index: 3
     chart:
-      kind: "multi_zone"
+      kind: "line"
       xlabel: "累计 DFT 训练样本规模 (×10^4)"
       ylabel: "形成能 MAE (meV/atom)"
       ylabel_right: "稳定相命中率 (%)"
       ylim: [8, 40]
       ylim_right: [0, 95]
       x: [5, 20, 40, 80, 160, 240, 300]
-      zones:
-        - x0: 5
-          x1: 40
-          level: "high"
-        - x0: 40
-          x1: 160
-          level: "mid"
-        - x0: 160
-          x1: 300
-          level: "low"
       series:
         - label: "分布外形成能 MAE"
           y: [34.0, 23.0, 19.5, 16.0, 12.8, 11.5, 11.0]
@@ -263,16 +253,16 @@ slides:
           axis: "right"
     figure_caption: "图 3  样本规模对误差与命中率的双轴缩放曲线"
     zones:
-      - level: "high"
-        header: "5–40 万：数据稀疏冷启动区"
+      - level: "blue"
+        header: "5–40 万：数据稀疏冷启动阶段"
         body: "初始分布外误差偏高，需要借助集成方差优先采样高不确定度组分。"
-      - level: "mid"
-        header: "40–160 万：主动学习加速跃迁区"
+      - level: "blue"
+        header: "40–160 万：主动学习加速跃迁阶段"
         body: "形成能误差沿幂律快速下降，筛选命中率跨越 50% 至 78%。"
-      - level: "low"
-        header: "160 万以上：高精度规模收敛区"
-        body: "MAE 稳定在 11 meV/atom 附近，可高效支撑百万级相图凸包搜索。"
-    speaker_notes: "通过双轴缩放曲线可以直观识别三个规模区间，说明持续扩充高质量 DFT 弛豫轨迹是突破分布外泛化瓶颈的关键。"
+      - level: "blue"
+        header: "160 万以上：高精度规模收敛阶段"
+        body: "分布外形成能 MAE 稳定收敛至 ==11 meV/atom== 附近，可高效支撑百万级相图凸包搜索。"
+    speaker_notes: "左图以双轴曲线呈现误差与命中率的幂律缩放关系，右侧三张纯吉大蓝白编号卡片逐阶段解析模型收敛机理。"
 
   - id: "s10"
     layout: "closing"

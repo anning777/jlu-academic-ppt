@@ -19,7 +19,7 @@
 | **实验结果：双大图并列** | `dual_figure` | 两张同等重要的拓扑图或对照图（如左机制图 + 右势函数图）并排展示 |
 | **方案比较 / 消融对比** | `prose_table` / `figure_table` | 原生三线对比表 + 关键量化解读，或「Origin 2027 统计图 + 精确数值表」双证 |
 | **多维度指标体系** | `metrics_grid` | 2–6 块蓝白分组指标卡片（直角细框），用于多维性能评价指标体系 |
-| **研究总结 / 启示分区** | `zones_analysis` | 默认纯吉大蓝白编号卡片（`zone_palette: "blue"`）；仅当左图含多区间压力带时启用 `zone_palette: "pressure"` |
+| **图配分阶段解析 / 启示** | `zones_analysis` | 默认纯吉大蓝白编号解析卡（`zone_palette: "blue"`）配标准科研图；红黄绿压力套色（`zone_palette: "pressure"`）**仅限**「安全 → 预警 → 过载/高风险恶化」的特定风险压力语境，切勿套用于常规缩放或对比曲线 |
 | **研究进度计划** | `gantt` | 开题/中期答辩必备原生可编辑阶段甘特图（2–12 时间周期 × 1–8 任务条 + 里程碑高亮） |
 | **研究成果清单** | `achievements` | 学位/中期答辩原生学术成果列表（论文/专利/项目分类徽章 + 引文 + 发表状态） |
 
@@ -29,5 +29,5 @@
 2. **看配图宽高比**：横幅宽图（≥ 2.0）严禁塞进 `prose_figure` 窄栏，直接选 `top_bottom` 或 `hero_figure`（由 `figure_aspect_layout_mismatch` 守卫）；
 3. **破除刻板左右分栏**：禁止连续 3 页使用同一版式（`repeated_layout_streak`）或连续 3 页同向左右分栏（`consecutive_same_side_splits`），须穿插 `hero_figure`、`top_bottom`、`dual_figure`、`metrics_grid` 等结构或翻转 `figure_position`，且整套两栏占比不超上限（`monotonous_split_ratio`）；
 4. **拒绝空旷框体与过度撑高**：卡片、流程图框与文字面板高度由实际内容决定并垂直居中，避免少数文字塞进 3–5 英寸高框体，并保持三线表、要点卡与图示信息量对等（由 `hollow_oversized_card` 守卫）；
-5. **正文页保持清爽骨架与克制用红**：除 `key_claim` 外，正文页顶部不叠放额外结论横幅（`message` 写入 Word 讲稿），正文元素底边绝不越过页脚分界线（由 `body_footer_overflow` 守卫）；演进时间轴与技术路线图全程保持统一吉大蓝，且全稿正文含红页 ≤ 50%、不连续超 3 页（由 `unnecessary_structural_red` 与 `excessive_red_accent_pages` 守卫）；
+5. **正文页保持清爽骨架与语义用红**：除 `key_claim` 外，正文页顶部不叠放额外结论横幅（`message` 写入 Word 讲稿），正文元素底边绝不越过页脚分界线（由 `body_footer_overflow` 守卫）；演进时间轴与技术路线图全程保持统一吉大蓝（由 `unnecessary_structural_red` 守卫），正文标红在充分理解并精简内容后按真实重点精准落下，不机械限定含红页数；
 6. **直观查阅全部版式**：可随时参考仓库 `examples/layout_catalog.yaml` 及其渲染预览图。

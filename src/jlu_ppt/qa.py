@@ -43,9 +43,7 @@ from .tokens import (
     CAPTION_MAX_CHARS,
     CHART_CHANNEL_TAG_PREFIX,
     FIGURE_STYLE,
-    MAX_CONSECUTIVE_RED_SLIDES,
     MAX_DARK_SLIDE_RATIO,
-    MAX_RED_ACCENT_SLIDE_RATIO,
     MAX_SPLIT_LAYOUT_RATIO,
     MIN_IMAGE_DPI,
     MIN_RASTER_FONT_PT,
@@ -322,27 +320,6 @@ def _diagram_has_highlighted_item(diagram) -> bool:
     return False
 
 
-def _slide_has_red_accent(slide: SlideSpec, theme: str = "defense") -> bool:
-    """Return True when a content slide actually renders red text emphasis or red structural highlight."""
-    if any(_extract_rendered_red_spans(raw)[0] for raw in _slide_red_capable_texts(slide, theme)):
-        return True
-    if slide.layout == "zones_analysis" and slide.zone_palette == "pressure":
-        return True
-    if any(fl.highlight for fl in slide.framework_layers):
-        return True
-    if any(ti.highlight for ti in slide.timeline_items):
-        return True
-    if any(gi.highlight for gi in slide.gantt_items):
-        return True
-    if any(ach.highlight for ach in slide.achievements):
-        return True
-    if any(bool(tk.get("highlight", False)) for tk in slide.takeaways):
-        return True
-    if _diagram_has_highlighted_item(slide.diagram) or _diagram_has_highlighted_item(slide.diagram_right):
-        return True
-    return False
-
-
 def _extract_rendered_red_spans(raw: str) -> tuple[list[str], str]:
     """Use the exact rich-text parser to collect contiguous rendered red spans and plain text."""
     segments = parse_emphasis_runs(raw)
@@ -542,26 +519,6 @@ def audit_deck_spec(spec: DeckSpec) -> list[Finding]:
         ratio = sum(s.layout in _SPLIT for s in body) / len(body)
         if ratio > MAX_SPLIT_LAYOUT_RATIO:
             findings.append(Finding("medium", None, "monotonous_split_ratio", f"正文两栏版式占比达 {ratio:.1%}"))
-    if len(body) >= 6:
-        red_flags = [_slide_has_red_accent(s, spec.meta.theme) for s in body]
-        red_pages = sum(red_flags)
-        max_red_streak = 0
-        cur_red_streak = 0
-        for flag in red_flags:
-            cur_red_streak = cur_red_streak + 1 if flag else 0
-            if cur_red_streak > max_red_streak:
-                max_red_streak = cur_red_streak
-        red_ratio = red_pages / len(body)
-        if red_ratio > MAX_RED_ACCENT_SLIDE_RATIO or max_red_streak > MAX_CONSECUTIVE_RED_SLIDES:
-            findings.append(
-                Finding(
-                    "medium",
-                    None,
-                    "excessive_red_accent_pages",
-                    f"正文含红强调页过多（{red_pages}/{len(body)} 页，占比 {red_ratio:.0%}，最长连续 {max_red_streak} 页）："
-                    f"学术红（#C00000）仅用于少数真正需要视觉聚焦的核心指标或关键结论，请将含红正文页控制在 {MAX_RED_ACCENT_SLIDE_RATIO:.0%} 以内且不连续超过 {MAX_CONSECUTIVE_RED_SLIDES} 页",
-                )
-            )
     previous = None
     streak = 0
     prev_split_side: str | None = None
