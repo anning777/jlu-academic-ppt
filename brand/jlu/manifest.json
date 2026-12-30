@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "institution": "吉林大学",
+  "institution_en": "JILIN UNIVERSITY",
+  "college": "吉林大学 XX 学院（请替换为本学院名称）",
+  "official_blue_hex": "#144399",
+  "assets": {
+    "official_ai": {
+      "path": "official/jlu_emblem_official.ai",
+      "sha256": "5be1010bde0ca0a4c9524454e63e5e63ad60f5d27629946a744adb3ad1959e7a",
+      "bytes": 228209,
+      "description": "吉林大学党委宣传部官方校徽矢量原件 (xcb.jlu.edu.cn/info/1007/3213.htm)"
+    },
+    "emblem_svg": {
+      "path": "jlu_emblem_official.svg",
+      "sha256": "94a9b33c4116e44fe44ba9902eb804ce76b5cf933a7bf32dda07436e161d34a8",
+      "bytes": 34741,
+      "description": "从宣传部官方 AI 无损导出的校徽矢量 SVG"
+    },
+    "emblem_blue": {
+      "path": "jlu_emblem_blue.png",
+      "sha256": "924d5b2cf0c67284a2a20d53983d486dcf704288b033aa0cd7b9a1a6d152adc1",
+      "bytes": 189419,
+      "description": "宣传部官方蓝 (#144399) 透明底高清校徽 (1212x1212)",
+      "width": 1212,
+      "height": 1212,
+      "aspect_ratio": 1.0,
+      "mode": "RGBA"
+    },
+    "emblem_white": {
+      "path": "jlu_emblem_white.png",
+      "sha256": "be010ae2a4ddf7e592b3cf21ba927918ccdf1368f6006fe91dc7ce65b4642aa4",
+      "bytes": 123117,
+      "description": "纯白反白 (#FFFFFF) 透明底高清校徽 (1212x1212)",
+      "width": 1212,
+      "height": 1212,
+      "aspect_ratio": 1.0,
+      "mode": "RGBA"
+    },
+    "wordmark_blue": {
+      "path": "jlu_wordmark_blue.png",
+      "sha256": "afd3dfab239b477f79955aba533f6a4579317ceeb0dab01a69c6529e6b9b92aa",
+      "bytes": 22470,
+      "description": "郭沫若手书体校名透明底官方蓝 (#144399)，源于 jlu.edu.cn/images/big/jd-xm.jpg",
+      "width": 911,
+      "height": 299,
+      "aspect_ratio": 3.0468,
+      "mode": "RGBA"
+    },
+    "wordmark_black": {
+      "path": "jlu_wordmark_black.png",
+      "sha256": "e56979548e9a0ac5b50c3c4316b0b525ad2c1895061a159d31af019aa74b1d5f",
+      "bytes": 22402,
+      "description": "郭沫若手书体校名透明底墨黑 (#111827)，源于 jlu.edu.cn/images/big/jd-xm.jpg",
+      "width": 907,
+      "height": 295,
+      "aspect_ratio": 3.0746,
+      "mode": "RGBA"
+    },
+    "wordmark_white": {
+      "path": "jlu_wordmark_white.png",
+      "sha256": "055144febd744cba27cba1d967bf222e16b20928344ac8beaaf6a872112cbce1",
+      "bytes": 22495,
+      "description": "郭沫若手书体校名透明底纯白 (#FFFFFF)，源于 jlu.edu.cn/images/big/jd-xm.jpg",
+      "width": 911,
+      "height": 299,
+      "aspect_ratio": 3.0468,
+      "mode": "RGBA"
+    },
+    "college_emblem": {
+      "path": "college_emblem_placeholder.png",
+      "sha256": "37780ab3eabf960dc91b930534637390598f4b1641e855e056ff4969a13dd23a",
+      "bytes": 25846,
+      "description": "学院院徽占位图（请替换为本学院透明底院徽）",
+      "width": 300,
+      "height": 300,
+      "aspect_ratio": 1.0,
+      "mode": "RGBA"
+    },
+    "college_wordmark": {
+      "path": "college_wordmark_placeholder.png",
+      "sha256": "1c59e31473a97e0f032dfda805d7e4f337d74c389f3ace5b854e97bcc31d002d",
+      "bytes": 12823,
+      "description": "学院院名占位字标（请替换为本学院透明底院名）",
+      "width": 780,
+      "height": 128,
+      "aspect_ratio": 6.0938,
+      "mode": "RGBA"
+    },
+    "motto_left": {
+      "path": "motto_qiushi_blue.png",
+      "sha256": "3e3720a12e2bcd87203496849f602367ce0b7c1e299e242fb6b6059710a92ba3",
+      "bytes": 87243,
+      "description": "校训「求實創新」透明底官方蓝 (#144399)",
+      "width": 1591,
+      "height": 403,
+      "aspect_ratio": 3.9479,
+      "mode": "RGBA"
+    },
+    "motto_right": {
+      "path": "motto_lizhi_blue.png",
+      "sha256": "838aa6c4c0a880bb24844324924ecac98987daafe69831504c186bd10fed09e4",
+      "bytes": 89874,
+      "description": "校训「勵志圖強」透明底官方蓝 (#144399)",
+      "width": 1580,
+      "height": 404,
+      "aspect_ratio": 3.9109,
+      "mode": "RGBA"
+    },
+    "campus_gate": {
+      "path": "campus_nanling_gate.png",
+      "sha256": "514cc1c503f3f26c135910f9cdb54a30360793ae0d9d8b7c25dff838707735bd",
+      "bytes": 211160,
+      "description": "吉林大学南岭校区大门黑白实景底图",
+      "width": 1099,
+      "height": 615,
+      "aspect_ratio": 1.787,
+      "mode": "P"
+    },
+    "campus_monument": {
+      "path": "campus_monument.jpg",
+      "sha256": "ee6c8ef1938c7f38df812db855f617d79ddf300bac337aee710e0e88896b0f86",
+      "bytes": 53759,
+      "description": "吉林大学校史碑实景底图（目录过渡页叠底）",
+      "width": 924,
+      "height": 618,
+      "aspect_ratio": 1.4951,
+      "mode": "RGB"
+    }
+  }
+}

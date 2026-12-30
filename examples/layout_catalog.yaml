@@ -1,0 +1,522 @@
+meta:
+  title: "吉林大学蓝白学术 PPT 全版式样板目录"
+  subtitle_en: "JLU Academic PPT Paradigm — 18-Layout Showcase Adapted from Merchant et al., Nature 624, 80–85 (2023)"
+  presenter: "汇报人"
+  advisor: "指导教师"
+  date: "2026年12月 · 长春"
+  theme: "seminar"
+  college: "吉林大学 XX 学院"
+  event_label: "学术组会与答辩全版式样板"
+  show_college_brand: true
+  show_campus_bg: true
+  title_style: "topic"
+  storyline:
+    paper_type: "discovery"
+    audience: "材料科学、计算物理与人工智能交叉领域评审专家与课题组成员"
+    core_thesis: "依托双通道结构搜索与大规模主动学习图网络（GNoME），在保持第一性原理精度的同时将已知稳定无机晶体规模扩展近一个数量级。"
+    chapter_logic:
+      - "第 1 章确立核心论点、代表方法分类矩阵与材料发现范式演进脉络"
+      - "第 2 章以原生技术路线图、热力学稳定性公式与主动学习双通道闭环确立方法体系"
+      - "第 3 章以双通道科研图表、三线表与尺度缩放分区分析量化验证性能收益"
+      - "第 4 章交代标准课题推进甘特图与公开代表文献参考清单"
+    terminology:
+      - canonical: "GNoME"
+        definition: "材料探索图神经网络（Graph Networks for Materials Exploration）"
+        banned_variants: ["GNOME模型", "gnome"]
+      - canonical: "DFT"
+        definition: "密度泛函理论（Density Functional Theory）第一性原理计算"
+        banned_variants: ["D.F.T.", "dft"]
+      - canonical: "凸包能"
+        definition: "高于热力学相图凸包的分解能 E_hull（单位 meV/atom）"
+        banned_variants: ["凸壳能", "相图凸包距离"]
+      - canonical: "形成能"
+        definition: "晶体相对于参考单质的单位原子生成焓 E_f（单位 eV/atom）"
+        banned_variants: ["生成自由能", "结合形成能"]
+
+sections:
+  - "核心观点与文献综述"
+  - "技术路线与主动学习"
+  - "实证图表与多维对比"
+  - "进度计划与参考清单"
+
+slides:
+  - id: "cat_01"
+    layout: "cover"
+    speaker_notes: "本样板集基于 Nature 2023 公开论文 GNoME（Merchant et al., Nature 624, 80–85）改编，完整展示全部 18 种内容驱动版式与自动质检基线。"
+
+  - id: "cat_02"
+    layout: "toc"
+    section_index: 0
+    prose: "凝练核心科学发现，以分类矩阵与演进时间轴明确主动学习材料发现定位。"
+    speaker_notes: "汇报共分四章，首先进入第一章：核心观点与文献综述。"
+
+  - id: "cat_03"
+    layout: "key_claim"
+    title: "核心研究论点"
+    section_index: 0
+    claim: "大规模主动学习图网络（GNoME）将人类已知热力学稳定晶体规模扩展近 ==10 倍==（新增 ==38.1 万==种稳定材料）"
+    prose: "结合对称性引导结构搜索、随机成分搜索与多轮 DFT 主动学习闭环，克服传统高通量筛选在多元复杂化学空间中的组合爆炸瓶颈。"
+    takeaways:
+      - label: "结构筛选命中率 80%+"
+        body: "经多轮主动学习迭代，结构通道预测位于已知相图凸包以下的准确率突破 80%。"
+      - label: "预测误差 11 meV/atom"
+        body: "大规模扩展训练使形成能平均绝对误差从 28 meV/atom 压低至 11 meV/atom。"
+      - label: "实验独立合成 736 种"
+        body: "预测新晶体中已有 736 种获全球独立实验室成功合成，涵盖层状材料与锂离子导体。"
+    message: "单页核心论点配合三项硬指标证据，在开场 30 秒内建立整场汇报全局锚点。"
+    evidence: "Merchant et al., Nature 624, 80–85 (2023), DOI: 10.1038/s41586-023-06735-9"
+    speaker_notes: "核心观点页先亮出 GNoME 的核心科学突破与三项标志性量化数据，帮助听众迅速抓住论文价值。"
+
+  - id: "cat_04"
+    layout: "lit_matrix"
+    title: "无机晶体材料发现方法对比矩阵"
+    section_index: 0
+    message: "传统高通量筛选与静态机器学习难以兼顾探索广度与第一性原理精度，需要闭环主动学习扩展数据边界。"
+    evidence: "计算材料发现代表研究范式横向对比"
+    prose: "按四个关键能力维度梳理主流计算发现范式可见，GNoME 通过图几何表征、双通道生成与大规模主动学习闭环实现数量级突破。"
+    table:
+      caption: "表 1  无机晶体材料发现代表方法维度对比矩阵"
+      headers: ["代表范式", "原子图几何表征", "双通道候选生成", "闭环主动学习", "百万级凸包收敛"]
+      rows:
+        - ["传统经验化学规则", "✗", "✗", "✗", "✗"]
+        - ["高通量 DFT 穷举筛选", "✗", "✗", "✗", "✗"]
+        - ["静态机器学习代理模型", "✓", "✗", "✗", "✗"]
+        - ["单通道对称替换图网络", "✓", "✗", "✓", "✗"]
+        - ["GNoME 规模化主动学习框架", "✓", "✓", "✓", "✓"]
+      highlight_rows: [4]
+      left_align_cols: [0]
+      col_widths_ratio: [2.3, 1.1, 1.1, 1.1, 1.2]
+      note: "注：✓ 表示显式具备该能力，✗ 表示未具备；末行蓝底高亮为代表性规模化框架定位。"
+    speaker_notes: "通过五类代表范式对比矩阵清晰交代已有方法局限以及大规模主动学习图网络填补的核心空白。"
+
+  - id: "cat_05"
+    layout: "timeline"
+    title: "计算无机材料发现方法演进脉络"
+    section_index: 0
+    prose: "近三十年研究沿“经验规则试错 → 高通量 DFT 数据库 → 静态图神经网络 → 规模化主动学习”四阶段持续演进。"
+    message: "无机晶体发现先后经历了经验规则、高通量第一性原理、静态代理模型与规模化主动学习四个平等关键阶段。"
+    evidence: "1990–2024 年计算材料发现范式演进梳理"
+    timeline_items:
+      - year: "1990–2005"
+        title: "经验规则与试错合成"
+        detail: "依赖元素周期律、容忍因子与实验直觉探索新相，筛选周期长且覆盖化学空间极窄。"
+      - year: "2006–2015"
+        title: "高通量 DFT 数据库"
+        detail: "建立 Materials Project 与 OQMD 等开放相图库，累计收敛约 4.8 万种热力学稳定无机晶体。"
+      - year: "2016–2021"
+        title: "静态图神经网络代理"
+        detail: "以晶体图卷积直接预测形成能，但受限于固定静态训练集，面对分布外多元组分误差显著放大。"
+      - year: "2022–至今"
+        title: "规模化主动学习闭环"
+        detail: "结合双通道候选生成、集成不确定度筛选与多轮 DFT 弛豫回流，实现百万级稳定相系统扩张。"
+    speaker_notes: "四个演进阶段环环相扣、同等重要，因此采用统一吉大蓝白视觉主线清晰呈现方法演进脉络。"
+
+  - id: "cat_06"
+    layout: "toc"
+    section_index: 1
+    prose: "采用原生可编辑技术路线图、热力学稳定性公式与双通道主动学习闭环刻画方法体系。"
+    speaker_notes: "下面进入第二章：技术路线与主动学习。"
+
+  - id: "cat_07"
+    layout: "framework"
+    title: "四阶段材料探索框架与技术路线"
+    section_index: 1
+    framework_side_label: "技术路线"
+    framework_layers:
+      - label: "空间定义"
+        nodes:
+          - "元素组合爆炸瓶颈"
+          - "相图凸包稳定性准则"
+          - "分布外泛化缺口"
+        methods:
+          - "文献综述法"
+      - label: "双通道生成"
+        parent: "结构替换与成分探索互补候选池"
+        nodes:
+          - "对称性感知部分替换"
+          - "随机多元化学式生成"
+          - "元素氧化态平衡约束"
+        methods:
+          - "晶体对称群"
+      - label: "主动筛选"
+        parent: "GNoME 图网络集成不确定度闭环"
+        nodes:
+          - "等变消息传递预测"
+          - "集成方差筛选高潜相"
+          - "多轮 DFT 弛豫反馈"
+        methods:
+          - "图神经网络"
+      - label: "实证验证"
+        parent: "热力学凸包与独立实验合成对照"
+        nodes:
+          - "相图全局凸包复算"
+          - "声子谱动力学检验"
+        methods:
+          - "第一性原理"
+    speaker_notes: "技术路线图全程采用统一吉大蓝原生形状与连接箭头，保持四阶段方法流程自然连贯，答辩前双击任意方框即可修改文字。"
+
+  - id: "cat_08"
+    layout: "theory_result"
+    title: "热力学凸包判据与主动学习命中率跃升"
+    section_index: 1
+    left_title: "稳定性判据与图网络"
+    right_title: "多轮主动学习命中率"
+    message: "经五轮主动学习闭环迭代，结构通道稳定晶体预测命中率由初始低位跃升至 80% 以上。"
+    evidence: "图 1 主动学习迭代命中率演化曲线与热力学凸包判据"
+    prose: "以单位原子形成能和高于相图凸包的分解能作为热力学稳定性判据，借助多层原子图消息传递预测候选结构能量并迭代扩充训练集。"
+    equations:
+      - "E_{\\mathrm{hull}}(x) = E_f(x) - \\min_{\\sum_k c_k x_k = x} \\sum_k c_k E_f(x_k) \\le 0"
+      - "h_i^{(l+1)} = \\phi\\!\\left(h_i^{(l)},\\; \\sum_{j \\in \\mathcal{N}(i)} \\psi\\!\\left(h_i^{(l)}, h_j^{(l)}, e_{ij}\\right)\\right)"
+    equation_notes:
+      - "E_f(x) 为晶体形成能 (eV/atom)，E_hull <= 0 表示位于已知相图凸包以下"
+    chart:
+      kind: "line"
+      xlabel: "主动学习迭代轮次"
+      ylabel: "稳定晶体命中率 (%)"
+      ylim: [0, 95]
+      x: ["R0", "R1", "R2", "R3", "R4", "R5"]
+      series:
+        - label: "GNoME 结构通道"
+          y: [6.0, 28.0, 51.0, 68.0, 77.0, 82.0]
+          color: "#144399"
+        - label: "GNoME 成分通道"
+          y: [2.5, 9.0, 16.0, 23.0, 29.0, 33.0]
+          color: "#5B6770"
+          linestyle: "--"
+    figure_caption: "图 1  主动学习各轮次结构与成分通道命中率"
+    speaker_notes: "左侧为原生可编辑热力学凸包判据与消息传递公式，右侧展示多轮主动学习下两条通道命中率的持续跃升趋势（数据示意改编自 Nature 2023）。"
+
+  - id: "cat_09"
+    layout: "top_bottom"
+    title: "双通道候选生成与 DFT 主动学习闭环"
+    section_index: 1
+    message: "结构通道聚焦已知原型高效替换，成分通道拓展未知晶体原型，二者经统一 DFT 凸包验证形成互补闭环。"
+    evidence: "图 2 双通道交互闭环与表 2 通道特性对比"
+    diagram:
+      kind: "dual_loop"
+      left_title: "结构通道（Structural Pipeline）"
+      left_subtitle: "对称性感知部分替换 → 高效拓展已知原型"
+      left_items:
+        - "利用对称性先验替换部分晶格位点"
+        - "预测命中率高（最终突破 80%）"
+      left_badge: "高精度局部拓展"
+      right_title: "成分通道（Compositional Pipeline）"
+      right_subtitle: "随机化学式搜索 → 探索全新晶体原型"
+      right_items:
+        - "摆脱已知结构模板限制，覆盖多元体系"
+        - "大幅提升新颖结构原型与化学空间多样性"
+      right_badge: "广覆盖新相探索"
+      top_arrow_label: "GNoME 集成模型筛选低 E_hull 候选晶体"
+      bottom_arrow_label: "DFT 弛豫能量与更新相图凸包回流重训"
+      center_badge: "统一图网络集成 + DFT 验证闭环"
+      convergence_label: "迭代闭环：新稳定相回流 → 降低分布外预测误差"
+    figure_caption: "图 2  结构与成分双通道主动学习协同闭环"
+    table:
+      caption: "表 2  结构通道、成分通道与单轮静态筛选特性对比"
+      headers: ["筛选策略", "结构原型依赖", "探索新颖度", "命中精度", "扩展瓶颈"]
+      rows:
+        - ["单轮静态筛选", "强依赖已知库", "低", "约 6%", "分布外误差大"]
+        - ["成分通道（闭环）", "不依赖模板", "高（全新原型）", "33%", "单次 DFT 成本较高"]
+        - ["结构通道（闭环）", "部分对称替换", "中高", "80%+", "需成分通道补充原型"]
+      highlight_rows: [2]
+      left_align_cols: [0]
+      col_widths_ratio: [1.5, 1.3, 1.2, 1.0, 1.5]
+    speaker_notes: "上方双通道闭环由原生形状与连接线构成，下方三线表从五个维度对比两类生成通道的互补特征。"
+
+  - id: "cat_10"
+    layout: "toc"
+    section_index: 2
+    prose: "量化展示多元体系分布、主动学习流程、精度—命中率权衡与数据规模缩放规律。"
+    speaker_notes: "下面进入第三章：实证图表与多维对比。"
+
+  - id: "cat_11"
+    layout: "figure_table"
+    title: "新发现稳定晶体的多元化学体系分布"
+    section_index: 2
+    figure_position: "left"
+    message: "新发现的 38.1 万种稳定晶体主要集中在三元与四元无机化合物体系，填补传统相图库高元空白。"
+    evidence: "图 3 柱状图与表 3 各元体系稳定相数量汇总"
+    chart:
+      kind: "bar"
+      xlabel: "无机晶体组元数"
+      ylabel: "稳定晶体数 (千种)"
+      ylim: [0, 210]
+      x: ["二元", "三元", "四元", "五元", "六元+"]
+      series:
+        - label: "历史公开相图库"
+          y: [6.2, 24.5, 14.8, 2.2, 0.3]
+          color: "#5B6770"
+        - label: "GNoME 新增稳定相"
+          y: [2.1, 128.0, 188.0, 56.0, 6.9]
+          color: "#144399"
+    figure_caption: "图 3  不同组元数稳定无机晶体规模对比"
+    table:
+      caption: "表 3  不同组元体系稳定晶体数量对照（千种）"
+      headers: ["组元体系", "历史公开库", "GNoME 新增", "规模倍率"]
+      rows:
+        - ["二元体系", "6.2", "2.1", "1.3×"]
+        - ["三元体系", "24.5", "128.0", "6.2×"]
+        - ["四元体系", "14.8", "188.0", "13.7×"]
+        - ["五元体系", "2.2", "56.0", "26.5×"]
+        - ["六元及以上", "0.3", "6.9", "24.0×"]
+      highlight_rows: [2]
+      left_align_cols: [0]
+      note: "注：表中组元细分量为展示版式对照的示意拆分，总量与 GNoME 新增 38.1 万种稳定晶体量级对应。"
+    speaker_notes: "左图与右表同步呈现高元体系的巨大探索空间：在历史库较为稀疏的四元与五元无机相区，主动学习实现了数量级扩张。"
+
+  - id: "cat_12"
+    layout: "hero_figure"
+    title: "大规模材料筛选与凸包重训标准流程"
+    section_index: 2
+    prose: "按“候选生成 → 集成初筛 → DFT 弛豫 → 凸包更新”四步闭环滚动推进，每轮自动扩充高价值训练样本。"
+    message: "四步流水线以原生图神经网络承接海量初筛，仅将高置信度候选送入昂贵的 DFT 弛豫验证。"
+    evidence: "图 4 规模化主动学习材料筛选流水线"
+    diagram:
+      kind: "block_flow"
+      blocks:
+        - title: "1. 候选生成"
+          items:
+            - "对称性部分元素替换"
+            - "随机多元化学式采样"
+            - "过滤重复与畸变晶格"
+        - title: "2. 集成初筛"
+          items:
+            - "预测晶胞形成能 E_f"
+            - "计算集成不确定度方差"
+            - "保留低凸包能候选集"
+        - title: "3. DFT 弛豫"
+          items:
+            - "执行第一性原理结构弛豫"
+            - "获取精确基态能量与力"
+            - "剔除非收敛与亚稳构型"
+        - title: "4. 凸包更新"
+          items:
+            - "重构全局热力学相图凸包"
+            - "标记新增稳定无机晶体"
+            - "回流训练集重训下一代"
+      feedback_label: "按主动学习轮次循环回流 DFT 弛豫轨迹，持续压低分布外误差"
+    figure_caption: "图 4  大规模图网络材料发现四步闭环流水线"
+    speaker_notes: "横向四步原生流程图统一采用吉大蓝白配色，清晰呈现从候选生成到全局凸包更新的完整自动化闭环。"
+
+  - id: "cat_13"
+    layout: "prose_figure"
+    title: "形成能误差与稳定相命中率帕累托前沿"
+    section_index: 2
+    figure_position: "right"
+    figure_ratio: 0.56
+    message: "随模型规模与主动学习轮次增加，形成能 MAE 压低至 11 meV/atom 且稳定相命中率跃升至 80% 以上。"
+    evidence: "图 5 预测精度与筛选命中率权衡分布"
+    prose: "对比多代模型在独立分布外测试集上的形成能 MAE 与稳定晶体命中率，GNoME 主动学习系列在全区间显著领先静态基线。"
+    takeaways:
+      - label: "精度逼近第一性原理"
+        body: "最终规模化模型将形成能平均绝对误差压降至 ==11 meV/atom==，逼近计算噪声下限。"
+      - label: "筛选命中率数量级跃升"
+        body: "较初期静态筛选约 6%–10% 的基准命中率跃升至 ==80% 以上==，大幅节省算力。"
+      - label: "尺度缩放稳定"
+        body: "数据量跨越两个数量级扩增时，误差与命中率维持平滑幂律改善，无过拟合反弹。"
+    chart:
+      kind: "scatter"
+      xlabel: "形成能 MAE (meV/atom)"
+      ylabel: "稳定晶体命中率 (%)"
+      x: [28.0, 21.0, 16.5, 13.5, 11.0]
+      series:
+        - label: "GNoME 主动学习系列"
+          y: [28.0, 51.0, 68.0, 77.0, 82.0]
+          color: "#144399"
+        - label: "静态代理模型基线"
+          x: [38.0, 34.0, 31.0, 29.0, 27.5]
+          y: [6.0, 10.5, 14.0, 17.5, 20.0]
+          color: "#C00000"
+    figure_caption: "图 5  形成能误差与稳定晶体命中率分布对比"
+    speaker_notes: "右侧散点图对比两类方法在误差与命中率维度的表现，左侧三条凝练结论以纯蓝层次呈现核心收益并克制标红两个关键数值。"
+
+  - id: "cat_14"
+    layout: "metrics_grid"
+    title: "新晶体发现与功能材料筛选评价体系"
+    section_index: 2
+    prose: "从热力学稳定性、模型泛化精度、计算筛选效率与实验可合成性四个维度建立完整评价标准。"
+    metrics:
+      - title: "热力学稳定性"
+        items:
+          - "高于凸包分解能 E_hull (meV/atom)"
+          - "单位原子形成能 E_f (eV/atom)"
+          - "声子谱虚频稳定性检验"
+      - title: "模型泛化精度"
+        items:
+          - "分布外形成能 MAE (meV/atom)"
+          - "能量排序斯皮尔曼相关系数"
+          - "原子力预测均方根误差"
+      - title: "计算探索效率"
+        items:
+          - "每百次 DFT 弛豫稳定命中率 (%)"
+          - "单轮主动学习有效发现规模"
+          - "高元新原型结构覆盖度"
+      - title: "实验可合成性"
+        items:
+          - "独立文献实验合成验证数量"
+          - "层状二维前驱体筛选规模"
+          - "潜在固态锂离子导体数量"
+    speaker_notes: "四维评价指标兼顾理论热力学判据、模型泛化精度、算力效率以及面向电池与超导等领域的实际应用潜力。"
+
+  - id: "cat_15"
+    layout: "zones_analysis"
+    title: "训练规模扩大下的三阶段误差缩放特征"
+    section_index: 2
+    zone_palette: "pressure"
+    message: "当 DFT 弛豫训练样本突破百万量级后，分布外误差进入低方差收敛区，支撑高效自主探索。"
+    evidence: "图 6 数据规模缩放三区曲线"
+    chart:
+      kind: "multi_zone"
+      xlabel: "累计 DFT 训练样本规模 (×10^4)"
+      ylabel: "分布外形成能 MAE (meV/atom)"
+      ylim: [8, 42]
+      x: [5, 10, 20, 40, 80, 120, 180, 240, 300]
+      zones:
+        - x0: 5
+          x1: 60
+          level: "high"
+          label: "稀疏区"
+          label_color: "#C00000"
+        - x0: 60
+          x1: 165
+          level: "mid"
+          label: "主动跃迁区"
+          label_color: "#C47D00"
+        - x0: 165
+          x1: 300
+          level: "low"
+          label: "规模收敛区"
+          label_color: "#2E7D32"
+      series:
+        - label: "GNoME 等变图网络"
+          y: [34.0, 28.0, 23.0, 19.5, 16.0, 14.0, 12.4, 11.5, 11.0]
+          color: "#144399"
+        - label: "固定分布基线模型"
+          y: [38.0, 34.5, 31.8, 29.6, 28.4, 27.8, 27.5, 27.3, 27.2]
+          color: "#5B6770"
+          linestyle: "--"
+    figure_caption: "图 6  不同训练样本规模下的形成能误差分区曲线"
+    zones:
+      - level: "high"
+        header: "数据稀疏区（≤ 60 万）"
+        body: "初期样本覆盖不足导致多元化学空间分布外误差高于 **18 meV/atom**。"
+      - level: "mid"
+        header: "主动跃迁区（60 万–165 万）"
+        body: "闭环主动采样定向补齐薄弱组分，MAE 沿幂律快速压降至 **13 meV/atom**。"
+      - level: "low"
+        header: "规模收敛区（≥ 165 万）"
+        body: "误差收敛至 **11 meV/atom**，模型可直接充当稳定相筛选与分子动力学势函数。"
+    speaker_notes: "左图带有明确三色缩放区间，因此配对三区压力卡片定量界定不同数据规模下的模型收敛阶段。"
+
+  - id: "cat_16"
+    layout: "dual_figure"
+    title: "筛选置信曲线与能量极值机理双图解析"
+    section_index: 2
+    prose: "置信阈值曲线刻画能量裕度与筛选概率的非线性响应，光滑凸势面保证迭代弛豫收敛至局部能量极值。"
+    message: "敏感度曲线与凸包势面共同解释高命中率筛选与结构弛豫收敛机理。"
+    evidence: "图 7(a)(b) 数学函数机理图示"
+    diagram:
+      kind: "function_intuition"
+      preset: "logit_sensitivity"
+      xlabel: "能量裕度差 ΔE（任意无量纲单位）"
+      ylabel: "候选结构入选概率 P（%）"
+    figure_caption: "图 7(a)  不同温度系数下的概率筛选响应"
+    diagram_right:
+      kind: "function_intuition"
+      preset: "potential_peak"
+    figure_caption_right: "图 7(b)  严格凹势面与唯一稳态极值机理"
+    equations:
+      - "P(\\text{select} \\mid \\Delta E) = \\frac{1}{1 + \\exp(-\\beta \\Delta E)}"
+    speaker_notes: "双图并列搭配底部原生 OMML 方程，展示概率筛选敏感度与光滑凹势面收敛机制。"
+
+  - id: "cat_17"
+    layout: "prose_table"
+    title: "主要开放无机晶体数据库规模对比"
+    section_index: 2
+    prose: "与既有开放无机材料数据库相比，GNoME 在稳定晶体总量与下游功能候选材料库上均实现跨越式扩充，其中新发现稳定相达 ==38.1 万种==，已获独立实验合成 ==736 种==。"
+    bullets:
+      - "层状二维材料候选扩增至 ==5.2 万种==，较既有已知规模提升逾五十倍。"
+      - "筛选出 ==528 种==潜在锂离子导体，为固态电池电解质提供全新候选空间。"
+    table:
+      caption: "表 4  主流无机晶体数据库稳定相规模汇总"
+      headers: ["数据库 / 框架", "计算方法", "已知/新增稳定相", "实验验证与亮点"]
+      rows:
+        - ["ICSD（实验库）", "实验表征", "约 20,000", "长期实验晶体基线"]
+        - ["Materials Project", "高通量 DFT", "约 48,000", "主流开放相图基准"]
+        - ["WBM / OQMD", "元素替换 DFT", "约 60,000", "拓展多元候选相图"]
+        - ["GNoME（Nature 2023）", "主动学习图网络", "381,000 新增", "736 种独立合成验证"]
+      highlight_rows: [3]
+      left_align_cols: [0]
+      note: "注：核心数据依据 Merchant et al., Nature 624, 80–85 (2023) 公开报告汇总。"
+    speaker_notes: "三线表总结主流数据库与 GNoME 的核心规模对比，左侧同步提炼层状材料与固态锂导体两类代表性应用发现。"
+
+  - id: "cat_18"
+    layout: "toc"
+    section_index: 3
+    prose: "展示标准两年期课题推进甘特图与公开代表文献参考清单。"
+    speaker_notes: "最后进入第四章：进度计划与参考清单。"
+
+  - id: "cat_19"
+    layout: "gantt"
+    title: "计算材料研究课题进度甘特图示例"
+    section_index: 3
+    prose: "围绕基准复现、模型扩展、相图核验与论文定稿四个节点统筹两年期研究进度。"
+    message: "按五个阶段稳步推进研究计划，各阶段采用统一吉大蓝原生进度条清晰呈现。"
+    gantt_periods: ["26Q1", "26Q2", "26Q3", "26Q4", "27Q1", "27Q2", "27Q3", "27Q4"]
+    gantt_items:
+      - phase: "阶段一"
+        task: "文献综述与开放晶体数据库基准构建"
+        start: 1
+        end: 2
+        milestone: "开题报告"
+      - phase: "阶段二"
+        task: "等变图神经网络预训练与误差标定"
+        start: 2
+        end: 4
+        milestone: "基线复现"
+      - phase: "阶段三"
+        task: "双通道主动学习闭环与 DFT 批量验证"
+        start: 4
+        end: 6
+        milestone: "阶段突破"
+      - phase: "阶段四"
+        task: "功能材料子集声子谱与动力学筛选"
+        start: 5
+        end: 7
+        milestone: "中期考核"
+      - phase: "阶段五"
+        task: "论文撰写、数据公开与学位答辩"
+        start: 7
+        end: 8
+        milestone: "论文答辩"
+    speaker_notes: "原生甘特图展示五阶段起止周期与里程碑节点，双击任意进度条和文字均可按需修改。"
+
+  - id: "cat_20"
+    layout: "achievements"
+    title: "代表性公开参考文献与基准清单"
+    section_index: 3
+    prose: "本样板集展示内容改编自以下高影响力公开文献与开源无机晶体基准，仅作学术排版示范。"
+    achievements:
+      - category: "Nature 2023"
+        citation: "Merchant A, Batzner S, Schoenholz S S, et al. Scaling deep learning for materials discovery"
+        venue: "Nature, 2023, 624: 80–85 (DOI: 10.1038/s41586-023-06735-9)"
+        status: "主示例来源"
+      - category: "开放相图库"
+        citation: "Jain A, Ong S P, Hautier G, et al. Commentary: The Materials Project"
+        venue: "APL Materials, 2013, 1(1): 011002"
+        status: "经典基准"
+      - category: "高通量库"
+        citation: "Saal J E, Kirklin S, Aykol M, et al. Materials Design and Discovery with High-Throughput Density Functional Theory"
+        venue: "JOM, 2013, 65(11): 1501–1509 (OQMD)"
+        status: "开放数据"
+      - category: "开源代码"
+        citation: "GNoME Open Dataset of 381,000 Stable Inorganic Crystal Structures"
+        venue: "Public Benchmark Repository (Apache-2.0 / CC-BY)"
+        status: "公开可复现"
+    speaker_notes: "汇报参考清单交代本样板集改编来源与基准数据库，所有内容均基于公开文献，不含私人研究数据。"
+
+  - id: "cat_21"
+    layout: "closing"
+    closing_zh: "请各位老师同学批评指正"
+    closing_en: "Thank You for Your Attention — Q & A"
+    speaker_notes: "全部 18 种版式汇报完毕，欢迎各位老师和同学提出建议。"

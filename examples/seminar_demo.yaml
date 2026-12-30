@@ -1,0 +1,121 @@
+meta:
+  title: "Nature 文献精读：大规模图神经网络驱动的无机材料发现"
+  subtitle_en: "Weekly Research Seminar — Scaling Deep Learning for Materials Discovery (Nature 2023)"
+  presenter: "汇报人"
+  advisor: "指导教师"
+  date: "2026年12月 · 长春"
+  theme: "seminar"
+  college: "吉林大学 XX 学院"
+  event_label: "课题组文献精读汇报"
+  show_college_brand: true
+  show_campus_bg: true
+
+sections:
+  - "核心方法"
+  - "实验结果"
+
+slides:
+  - id: "g01"
+    layout: "cover"
+    speaker_notes: "各位老师、同学好，本周组会精读 Merchant 等人发表在 Nature 2023 的 GNoME 论文，重点拆解其热力学凸包判据、主动学习闭环与实验验证结果。"
+
+  - id: "g02"
+    layout: "toc"
+    section_index: 0
+    prose: "拆解热力学凸包稳定性判据与多轮主动学习预测框架。"
+    speaker_notes: "本次组会聚焦核心方法与实验结果两部分，先从稳定性判据与主动学习曲线讲起。"
+
+  - id: "g03"
+    layout: "theory_result"
+    title: "热力学凸包判据与主动学习命中率跃升"
+    section_index: 0
+    left_title: "核心稳定性判据"
+    right_title: "主动学习演化曲线"
+    prose: "以高于相图凸包的分解能作为热力学稳定判据，通过 GNoME 集成模型筛选低分解能候选结构并交由 DFT 弛豫回流，使结构通道命中率突破 ==80%==。"
+    equations:
+      - "E_{\\mathrm{hull}}(x) = E_f(x) - \\min_{\\sum_k c_k x_k = x} \\sum_k c_k E_f(x_k) \\le 0"
+    equation_notes:
+      - "E_f(x) 为晶体形成能 (eV/atom)，E_hull <= 0 表示热力学稳定相"
+      - "每轮 DFT 弛豫轨迹回流重训下一代等变图网络"
+    chart:
+      kind: "line"
+      xlabel: "主动学习迭代轮次"
+      ylabel: "稳定晶体命中率 (%)"
+      ylim: [0, 95]
+      x: [0, 1, 2, 3, 4, 5]
+      zones:
+        - x0: 0
+          x1: 1
+          level: "high"
+          label: "冷启动"
+          label_color: "#A84300"
+      series:
+        - label: "GNoME 结构通道"
+          y: [6.0, 28.0, 51.0, 68.0, 77.0, 82.0]
+          color: "#144399"
+          linewidth: 2.5
+        - label: "静态筛选基线"
+          y: [6.0, 7.5, 8.2, 8.8, 9.1, 9.4]
+          color: "#5B6770"
+          linestyle: "--"
+          linewidth: 1.9
+      annotations:
+        - text: "突破 80% 命中率"
+          xy: [5, 82.0]
+          xytext: [4.2, 83.5]
+          ha: "right"
+          color: "#006B4F"
+          arrow: true
+    figure_caption: "图 1  主动学习结构通道与静态基线命中率对比"
+    speaker_notes: "左侧为相图凸包稳定性判据，右侧展示 5 轮主动学习迭代后命中率由 6% 跃升至 80% 以上。"
+
+  - id: "g04_toc"
+    layout: "toc"
+    section_index: 1
+    prose: "对比主流无机晶体数据库规模与不同组元体系的新增稳定相分布。"
+    speaker_notes: "下面进入实验结果部分，量化对比数据库规模扩展与多元体系分布。"
+
+  - id: "g04"
+    layout: "prose_table"
+    title: "主流无机晶体数据库稳定相规模对比"
+    section_index: 1
+    prose: "与既有实验库和高通量 DFT 开放数据库相比，GNoME 通过大规模主动学习新增 ==38.1 万种==热力学稳定无机晶体，其中已有 ==736 种==获全球独立实验合成印证。"
+    table:
+      caption: "表 1  主流无机晶体数据库稳定相与误差基准对比"
+      headers: ["数据库 / 框架", "筛选方式", "稳定晶体规模", "关键特征"]
+      rows:
+        - ["ICSD", "实验合成收录", "约 20,000", "经典实验基线"]
+        - ["Materials Project", "高通量 DFT", "约 48,000", "标准开放相图"]
+        - ["WBM / OQMD", "元素替换 DFT", "约 60,000", "拓展多元候选"]
+        - ["GNoME（Nature 2023）", "主动学习图网络", "381,000 新增", "MAE 降至 11 meV/atom"]
+      highlight_rows: [3]
+      left_align_cols: [0]
+      note: "注：加粗浅蓝底为本文精读论文成果，依据 Nature 624, 80–85 (2023) 整理。"
+    speaker_notes: "表格直观对比了四类晶体数据库的数量级跃迁，说明主动学习在探索高元化学空间中的独特优势。"
+
+  - id: "g05"
+    layout: "prose_figure"
+    title: "不同组元体系的稳定晶体数量分布"
+    section_index: 1
+    figure_position: "right"
+    prose: "按晶体组元数拆解可见，新增稳定晶体高度集中在三元与四元无机化合物体系，在历史数据库覆盖不足的高元相区实现显著补全。"
+    chart:
+      kind: "bar"
+      xlabel: "无机晶体组元数"
+      ylabel: "稳定晶体数 (千种)"
+      x: ["二元", "三元", "四元", "五元", "六元+"]
+      series:
+        - label: "历史公开库"
+          y: [6.2, 24.5, 14.8, 2.2, 0.3]
+          color: "#5B6770"
+        - label: "GNoME 新增"
+          y: [2.1, 128.0, 188.0, 56.0, 6.9]
+          color: "#144399"
+    figure_caption: "图 2  不同组元数稳定无机晶体分布对比"
+    speaker_notes: "右图展示了各元体系的新增分布，四元和五元体系增益最为突出，也启发我们在后续工作中采用主动学习筛选高维搜索空间。"
+
+  - id: "g06"
+    layout: "closing"
+    closing_zh: "请各位老师同学指正"
+    closing_en: "Questions & Discussion"
+    speaker_notes: "本周文献精读汇报完毕，欢迎老师和同学们讨论交流。"

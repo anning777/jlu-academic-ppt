@@ -1,0 +1,6 @@
+brand/** -text
+brand/jlu/manifest.json text eol=lf
+*.pptx binary
+*.png binary
+*.jpg binary
+*.ai binary
